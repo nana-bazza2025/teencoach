@@ -1,0 +1,912 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teen Coach</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="petal-background">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="blob b3"></div>
+        <div class="orb o1"></div>
+        <div class="orb o2"></div>
+        <div class="sparkle s1"></div>
+        <div class="sparkle s2"></div>
+        <div class="sparkle s3"></div>
+        <div class="noise-overlay"></div>
+        <div class="cursor-glow" id="cursor-glow"></div>
+        <div class="petal p1"></div>
+        <div class="petal p2"></div>
+        <div class="petal p3"></div>
+        <div class="petal p4"></div>
+        <div class="petal p5"></div>
+        <div class="petal p6"></div>
+        <div class="petal p7"></div>
+        <div class="petal p8"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Footer Moved to Top -->
+        <footer class="footer">
+            <p>Made with ❤️ by Aisha Haiba</p>
+        </footer>
+
+        <!-- Home Page / Landing Section -->
+        <section id="home-section" class="active-section">
+            <div class="hero-content">
+                <div class="glass-card hero-card">
+                    <div class="badge">Your Digital Bestie ✨</div>
+                    <h1>Upgrade Your <br><span class="gradient-text">Teen Life</span></h1>
+                    <p>The all-in-one safe space for growth, games, and genuine support. No cap, just vibes.</p>
+                    <div class="hero-btns">
+                        <button id="start-journey" class="btn-primary">Start Your Journey 🚀</button>
+                        <button id="explore-features" class="btn-secondary">Explore Features ✨</button>
+                    </div>
+                </div>
+
+                <div class="features-preview" id="features-target">
+                    <div class="preview-card p1">
+                        <div class="icon">💬</div>
+                        <h4>Gen Z Coach</h4>
+                        <p>Real talk AI assistant. No judgment.</p>
+                    </div>
+                    <div class="preview-card p2">
+                        <div class="icon">🎮</div>
+                        <h4>Arcade</h4>
+                        <p>Slime, Racing, & more vibes.</p>
+                    </div>
+                    <div class="preview-card p3">
+                        <div class="icon">🧖‍♀️</div>
+                        <h4>Self Care</h4>
+                        <p>Your glow up starts here.</p>
+                    </div>
+                    <div class="preview-card p4">
+                        <div class="icon">📈</div>
+                        <h4>Tracker</h4>
+                        <p>Daily habits to keep you on top.</p>
+                    </div>
+                    <div class="preview-card p5">
+                        <div class="icon">🕊️</div>
+                        <h4>Soul Soother</h4>
+                        <p>Find peace in your verses.</p>
+                    </div>
+                    <div class="preview-card p6">
+                        <div class="icon">📊</div>
+                        <h4>Mood Journal</h4>
+                        <p>Track your feelings daily.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Landing / Login Section -->
+        <section id="profile-section" class="hidden">
+            <div class="glass-card profile-card">
+                <h1>Teen Coach ✨</h1>
+                <p id="auth-subtitle">Hey bestie! Let's get to know you.</p>
+
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form">
+                    <div class="input-group">
+                        <label for="login-username">Username</label>
+                        <input type="text" id="login-username" placeholder="Your username" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="login-password">Password</label>
+                        <div class="password-container">
+                            <input type="password" id="login-password" placeholder="Your password" required>
+                            <button type="button" class="toggle-password" data-target="login-password">✨</button>
+                        </div>
+                    </div>
+                    <div class="input-group checkbox-group">
+                        <input type="checkbox" id="remember-me">
+                        <label for="remember-me">Remember me 💖</label>
+                    </div>
+                    <button type="submit" class="btn-primary">Login 🚀</button>
+                    <p class="auth-switch">Don't have an account? <a href="#" id="show-signup">Sign up here!</a></p>
+                </form>
+
+                <!-- Signup Form -->
+                <form id="signup-form" class="auth-form hidden">
+                    <div class="input-group">
+                        <label for="signup-username">Choose a Username</label>
+                        <input type="text" id="signup-username" placeholder="Pick a cool username" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="signup-password">Create Password</label>
+                        <div class="password-container">
+                            <input type="password" id="signup-password" placeholder="Make it secure!" required>
+                            <button type="button" class="toggle-password" data-target="signup-password">✨</button>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="signup-name">What should we call you?</label>
+                        <input type="text" id="signup-name" placeholder="Your Name" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="signup-age">How old are you?</label>
+                        <input type="number" id="signup-age" placeholder="Age" min="12" max="19" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="signup-gender">Gender</label>
+                        <select id="signup-gender" required>
+                            <option value="" disabled selected>Select Gender</option>
+                            <option value="girl">Girl 👧</option>
+                            <option value="boy">Boy 👦</option>
+                            <option value="non-binary">Non-binary 🧑</option>
+                            <option value="prefer-not-say">Prefer not to say 🤐</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary">Create Account ✨</button>
+                    <p class="auth-switch">Already have an account? <a href="#" id="show-login">Login here!</a></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- Main Dashboard -->
+        <section id="dashboard-section" class="hidden">
+            <header>
+                <div class="header-left">
+                    <button id="hamburger-menu" class="hamburger-btn" title="Menu">☰</button>
+                    <div class="header-content">
+                        <h2 id="welcome-msg">Welcome, [Name] 💖</h2>
+                        <div id="datetime-display" class="datetime">Loading time... 🕰️</div>
+                    </div>
+                </div>
+                <div class="header-buttons">
+                    <button id="crisis-btn" class="crisis-btn" title="Crisis Resources">🆘</button>
+                    <button id="dark-mode-toggle" class="dark-mode-btn" title="Toggle Dark Mode">🌙</button>
+                    <button id="logout-btn" class="logout-btn">Logout 👋</button>
+                </div>
+            </header>
+
+            <!-- Navigation Sidebar (Hamburger Menu) -->
+            <div id="side-nav-overlay" class="side-nav-overlay hidden"></div>
+            <div id="side-nav" class="side-nav glass-card">
+                <div class="side-nav-header">
+                    <h3>Features ✨</h3>
+                    <button id="close-nav" class="close-nav-btn">&times;</button>
+                </div>
+                <div class="cards-grid">
+                    <div class="card" data-topic="self-care">
+                        <h3>Self Care 🧖‍♀️</h3>
+                        <p> Glow up tips & mental health.</p>
+                    </div>
+                    <div class="card" data-topic="friendship">
+                        <h3>Friendship 👯‍♀️</h3>
+                        <p>Handling drama & making squad goals.</p>
+                    </div>
+                    <div class="card" data-topic="stress">
+                        <h3>Stress Busting 🧘</h3>
+                        <p>Chill out zone.</p>
+                    </div>
+                    <div class="card" data-topic="spiritual">
+                        <h3>Faith & Focus 🕊️</h3>
+                        <p>Find peace in your verses.</p>
+                    </div>
+                    <div class="card" data-topic="habit-tracker">
+                        <h3>Daily Glow Up ✨</h3>
+                        <p>Track your daily habits & routines.</p>
+                    </div>
+                    <div class="card" data-topic="game">
+                        <h3>Game Zone 🎮</h3>
+                        <p>Slime Pop & Car Racing!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <!-- Chat Interface is now the main focus -->
+            </div>
+
+            <!-- Chat Interface -->
+            <div class="chat-sidebar glass-card">
+                <div class="chat-header">
+                    <h3>Teen Coach AI 🤖</h3>
+                </div>
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message bot">
+                        Hey! I'm your Teen Coach. Ask me anything, no judgment! I can tell you about physical changes,
+                        periods, or just listen to your rant. 💅
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="user-input" placeholder="Spill the tea...">
+                    <button id="send-btn">➤</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Self Care Page -->
+        <section id="self-care-page" class="hidden page-section">
+            <div class="page-header glass-card">
+                <button class="back-btn">← Back</button>
+                <h2>Self Care Sanctuary 🧖‍♀️</h2>
+            </div>
+            <div class="page-content">
+                <!-- Self Care Cards Grid -->
+                <div class="cards-grid">
+                    <div class="tip-card">
+                        <h3>💧 Hydration Station</h3>
+                        <p>Water is life! Aim for 8 glasses a day.</p>
+                        <ul>
+                            <li>Keep a water bottle nearby</li>
+                            <li>Add lemon or cucumber for flavor</li>
+                            <li>Track with an app or journal</li>
+                        </ul>
+                    </div>
+
+                    <div class="tip-card">
+                        <h3>🧼 Skincare Routine</h3>
+                        <p>Your skin deserves love!</p>
+                        <ul>
+                            <li>Cleanse (morning & night)</li>
+                            <li>Moisturize with SPF</li>
+                            <li>Don't pop pimples!</li>
+                            <li>Change your pillowcase weekly</li>
+                        </ul>
+                    </div>
+
+                    <div class="tip-card">
+                        <h3>💤 Sleep Schedule</h3>
+                        <p>Teens need 8-10 hours of sleep!</p>
+                        <ul>
+                            <li>Same bedtime every night</li>
+                            <li>No screens 1 hour before bed</li>
+                            <li>Cool, dark room</li>
+                            <li>Try reading or journaling</li>
+                        </ul>
+                    </div>
+
+                    <div class="tip-card">
+                        <h3>🧠 Mental Health</h3>
+                        <p>Your mind matters most!</p>
+                        <ul>
+                            <li>Journal your feelings</li>
+                            <li>Talk to someone you trust</li>
+                            <li>Take breaks when overwhelmed</li>
+                            <li>It's okay to not be okay</li>
+                        </ul>
+                    </div>
+
+                    <div class="tip-card">
+                        <h3>📱 Digital Detox</h3>
+                        <p>Give your brain a break!</p>
+                        <ul>
+                            <li>Screen-free Sundays</li>
+                            <li>Turn off notifications</li>
+                            <li>No phone in bedroom</li>
+                            <li>Set daily time limits</li>
+                        </ul>
+                    </div>
+
+                    <div class="tip-card">
+                        <h3>🏃‍♀️ Move Your Body</h3>
+                        <p>Exercise = instant mood boost!</p>
+                        <ul>
+                            <li>Go for a quick run or jog</li>
+                            <li>Walk around the block</li>
+                            <li>Try yoga or stretching</li>
+                            <li>Sports with friends</li>
+                        </ul>
+                    </div>
+
+                    <div class="tip-card">
+                        <h3>🍎 Healthy Eating</h3>
+                        <p>Fuel your body right!</p>
+                        <ul>
+                            <li>Eat breakfast every day</li>
+                            <li>Colorful fruits & veggies</li>
+                            <li>Limit junk food</li>
+                            <li>Listen to your hunger cues</li>
+                        </ul>
+                    </div>
+
+                    <div class="tip-card">
+                        <h3>🎨 Creative Outlets</h3>
+                        <p>Express yourself!</p>
+                        <ul>
+                            <li>Draw, paint, or doodle</li>
+                            <li>Write poetry or stories</li>
+                            <li>Create digital art or codes</li>
+                            <li>DIY crafts or projects</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Breathing Exercise Section -->
+                <div class="glass-card" style="margin-top: 20px;">
+                    <h3>Guided Breathing Exercise 🧘‍♀️</h3>
+                    <div class="breathing-circle">Inhale</div>
+                    <p style="text-align: center; margin-top: 10px;">Focus on your breath. Let everything else fade
+                        away.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Friendship Page -->
+        <section id="friendship-page" class="hidden page-section">
+            <div class="page-header glass-card">
+                <button class="back-btn">← Back</button>
+                <h2>Friendship & Socials 👯‍♀️</h2>
+            </div>
+            <div class="page-content">
+                <!-- Friendship Cards Grid -->
+                <div class="cards-grid">
+                    <div class="tip-card">
+                        <h4>🚩 Red Flags in Friends</h4>
+                        <ul>
+                            <li>Only talks about themselves</li>
+                            <li>Makes you feel bad about yourself</li>
+                            <li>Spills your secrets</li>
+                            <li>Peer pressures you</li>
+                            <li>Talks behind your back</li>
+                            <li>Only contacts you when they need something</li>
+                        </ul>
+                    </div>
+
+                    <div class="tip-card">
+                        <h4>✅ Green Flags in Friends</h4>
+                        <ul>
+                            <li>Hypes you up and celebrates wins</li>
+                            <li>Actually listens when you talk</li>
+                            <li>Respects your boundaries</li>
+                            <li>Apologizes when they mess up</li>
+                            <li>Includes you in plans</li>
+                            <li>Supports your goals and dreams</li>
+                        </ul>
+                    </div>
+
+                    <div class="tip-card">
+                        <h4>💬 Communication Tips</h4>
+                        <ul>
+                            <li>Use "I feel..." statements</li>
+                            <li>Be honest but kind</li>
+                            <li>Listen without interrupting</li>
+                            <li>Don't assume - ask questions</li>
+                            <li>It's okay to disagree respectfully</li>
+                        </ul>
+                    </div>
+
+                    <div class="tip-card">
+                        <h4>🎭 Handling Drama</h4>
+                        <ul>
+                            <li>Don't gossip - it always backfires</li>
+                            <li>Stay out of other people's beef</li>
+                            <li>Address issues directly, not through texts</li>
+                            <li>Take a break if things get heated</li>
+                            <li>Sometimes silence is the best response</li>
+                        </ul>
+                    </div>
+
+                    <div class="tip-card">
+                        <h4>🌟 Making New Friends</h4>
+                        <ul>
+                            <li>Join clubs or activities you like</li>
+                            <li>Smile and make eye contact</li>
+                            <li>Ask open-ended questions</li>
+                            <li>Be yourself - the right people will vibe</li>
+                            <li>Quality over quantity always!</li>
+                        </ul>
+                    </div>
+
+                    <div class="tip-card">
+                        <h4>🛑 Dealing with Peer Pressure</h4>
+                        <ul>
+                            <li>Say "No" without explaining yourself</li>
+                            <li>Suggest alternative activities</li>
+                            <li>Blame your parents if needed (they won't mind!)</li>
+                            <li>Real friends won't pressure you</li>
+                            <li>Trust your gut feeling</li>
+                        </ul>
+                    </div>
+
+                    <div class="tip-card">
+                        <h4>💔 Toxic Friendships</h4>
+                        <ul>
+                            <li>It's okay to outgrow people</li>
+                            <li>You don't owe anyone your energy</li>
+                            <li>Set boundaries or walk away</li>
+                            <li>Protect your peace first</li>
+                            <li>Not everyone deserves access to you</li>
+                        </ul>
+                    </div>
+
+                    <div class="tip-card">
+                        <h4>🤝 Being a Good Friend</h4>
+                        <ul>
+                            <li>Show up when they need you</li>
+                            <li>Remember important things they share</li>
+                            <li>Celebrate their wins genuinely</li>
+                            <li>Check in regularly</li>
+                            <li>Respect their time and space</li>
+                        </ul>
+                    </div>
+
+                    <div class="tip-card">
+                        <h4>📱 Social Media Boundaries</h4>
+                        <ul>
+                            <li>Don't compare your life to highlight reels</li>
+                            <li>Unfollow accounts that make you feel bad</li>
+                            <li>Not everything needs to be posted</li>
+                            <li>Block freely - your mental health matters</li>
+                            <li>Real connections happen offline too</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Chat Prompt -->
+                <div class="glass-card" style="margin-top: 20px; text-align: center; padding: 2rem;">
+                    <h3>Got Friend Drama? 💭</h3>
+                    <p>Head to the chat and tell me what's up. No judgment, just real talk. I'm here to help you
+                        navigate the mess!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stress Page -->
+        <section id="stress-page" class="hidden page-section">
+            <div class="page-header glass-card">
+                <button class="back-btn">← Back</button>
+                <h2>No Stress Zone 🧘</h2>
+            </div>
+            <div class="page-content">
+                <!-- Stress Relief Cards Grid -->
+                <div class="cards-grid">
+                    <div class="tip-card">
+                        <h4>🫁 4-7-8 Breathing</h4>
+                        <p><strong>The instant calm-down hack!</strong></p>
+                        <ol>
+                            <li>Inhale through nose for 4 seconds</li>
+                            <li>Hold your breath for 7 seconds</li>
+                            <li>Exhale through mouth for 8 seconds</li>
+                            <li>Repeat 4 times</li>
+                        </ol>
+                        <p style="font-size: 0.85rem; margin-top: 10px;">✨ Great 😄 before tests or presentations!</p>
+                    </div>
+
+                    <div class="tip-card">
+                        <h4>🖐️ 5 Senses Grounding</h4>
+                        <p><strong>For panic or anxiety attacks</strong></p>
+                        <ul>
+                            <li>5 things you can SEE</li>
+                            <li>4 things you can TOUCH</li>
+                            <li>3 things you can HEAR</li>
+                            <li>2 things you can SMELL</li>
+                            <li>1 thing you can TASTE</li>
+                        </ul>
+                        <p style="font-size: 0.85rem; margin-top: 10px;">✨ Brings you back to the present moment!</p>
+                    </div>
+
+                    <div class="tip-card">
+                        <h4>📝 Brain Dump Journaling</h4>
+                        <p><strong>Get it out of your head!</strong></p>
+                        <ul>
+                            <li>Write everything worrying you</li>
+                            <li>No filtering, just write</li>
+                            <li>Don't reread - just dump it out</li>
+                            <li>Do this before bed for better sleep</li>
+                        </ul>
+                    </div>
+
+
+
+                    <div class="tip-card">
+                        <h4>🏃 Physical Release</h4>
+                        <p><strong>Move that stress out!</strong></p>
+                        <ul>
+                            <li>Go for a walk (change of scenery)</li>
+                            <li>Shake out your limbs</li>
+                            <li>Punch a pillow (seriously, try it!)</li>
+                            <li>Stretch or do yoga</li>
+                            <li>Jump on a trampoline</li>
+                        </ul>
+                    </div>
+
+                    <div class="tip-card">
+                        <h4>❄️ Cold Water Trick</h4>
+                        <p><strong>Reset your nervous system!</strong></p>
+                        <ul>
+                            <li>Splash cold water on your face</li>
+                            <li>Hold ice cubes in your hands</li>
+                            <li>Take a cold shower (brave mode!)</li>
+                            <li>Drink ice-cold water slowly</li>
+                        </ul>
+                        <p style="font-size: 0.85rem; margin-top: 10px;">✨ Scientifically proven to calm you down!</p>
+                    </div>
+
+                    <div class="tip-card">
+                        <h4>🧩 Distraction Techniques</h4>
+                        <p><strong>Break the spiral!</strong></p>
+                        <ul>
+                            <li>Count backwards from 100 by 7s</li>
+                            <li>Name 5 blue things in the room</li>
+                            <li>Play a quick game on your phone</li>
+                            <li>Watch funny videos</li>
+                            <li>Text a friend something random</li>
+                        </ul>
+                    </div>
+
+                    <div class="tip-card">
+                        <h4>🌿 Progressive Muscle Relaxation</h4>
+                        <p><strong>Release physical tension</strong></p>
+                        <ol>
+                            <li>Tense your toes for 5 seconds</li>
+                            <li>Release and feel the relaxation</li>
+                            <li>Move up to calves, thighs, stomach, etc.</li>
+                            <li>Work your way up to your head</li>
+                        </ol>
+                    </div>
+
+                    <div class="tip-card">
+                        <h4>☕ Comfort Rituals</h4>
+                        <p><strong>Self-soothing matters!</strong></p>
+                        <ul>
+                            <li>Make your favorite tea/hot chocolate</li>
+                            <li>Wrap yourself in a cozy blanket</li>
+                            <li>Light a candle (safely!)</li>
+                            <li>Rewatch your comfort show</li>
+                            <li>Hug a stuffed animal (no shame!)</li>
+                        </ul>
+                    </div>
+
+                    <div class="tip-card">
+                        <h4>🗣️ Talk It Out</h4>
+                        <p><strong>You're not alone!</strong></p>
+                        <ul>
+                            <li>Call a friend or family member</li>
+                            <li>Text a trusted adult</li>
+                            <li>Use the Teen Coach AI (that's me!)</li>
+                            <li>Join online support communities</li>
+                            <li>Ask a school counselor</li>
+                        </ul>
+                    </div>
+
+                    <div class="tip-card">
+                        <h4>🚨 When to Get Help</h4>
+                        <p><strong>It's okay to ask for support!</strong></p>
+                        <ul>
+                            <li>Stress affects your daily life</li>
+                            <li>You feel overwhelmed constantly</li>
+                            <li>You're having panic attacks</li>
+                            <li>You can't sleep or eat normally</li>
+                            <li>You have thoughts of self-harm</li>
+                        </ul>
+                        <p style="font-size: 0.85rem; margin-top: 10px;">💙 Talk to a counselor, therapist, or trusted
+                            adult. You deserve support!</p>
+                    </div>
+
+                    <div class="tip-card">
+                        <h4>⏰ Time Management Tips</h4>
+                        <p><strong>Prevent stress before it starts!</strong></p>
+                        <ul>
+                            <li>Use a planner or calendar</li>
+                            <li>Break big tasks into smaller ones</li>
+                            <li>Set realistic goals</li>
+                            <li>Schedule breaks (yes, schedule them!)</li>
+                            <li>Learn to say "no"</li>
+                        </ul>
+                    </div>
+                </div>
+
+
+            </div>
+        </section>
+
+        <!-- Spiritual Page -->
+        <section id="spiritual-page" class="hidden page-section">
+            <div class="page-header glass-card">
+                <button class="back-btn">← Back</button>
+                <h2>Soul Soother 🕊️</h2>
+            </div>
+            <div class="page-content glass-card">
+                <h3>Find Your Verse ✨</h3>
+                <form id="spiritual-form">
+                    <div class="input-group">
+                        <label>Your Faith / Belief System</label>
+                        <select id="religion-select" required>
+                            <option value="">Select Religion</option>
+                            <option value="islam">Islam ☪️</option>
+                            <option value="christianity">Christianity ✝️</option>
+                            <option value="hinduism">Hinduism 🕉️</option>
+                            <option value="buddhism">Buddhism ☸️</option>
+                            <option value="judaism">Judaism ✡️</option>
+                            <option value="universe">Universe / Spiritual ✨</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>What do you need right now?</label>
+                        <select id="need-select" required>
+                            <option value="peace">Peace / Calm 🤍</option>
+                            <option value="strength">Strength / Courage 💪</option>
+                            <option value="hope">Hope / Optimism 🌈</option>
+                            <option value="wisdom">Guidance / Wisdom 🧭</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary">Inspire Me 🌟</button>
+                </form>
+                <div id="verse-display" class="quote-card glass-card hidden">
+                    <h4 id="verse-source">Source</h4>
+                    <p id="verse-text">"Verse goes here..."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Section -->
+        <section id="game-section" class="hidden page-section">
+            <div class="page-header glass-card">
+                <button class="back-btn" id="close-game-page">← Back</button>
+                <h2>Game Zone 🕹️</h2>
+            </div>
+
+            <!-- Game Menu -->
+            <div id="game-menu" class="page-content glass-card">
+                <h3>Choose Your Game</h3>
+                <div class="cards-grid">
+                    <div class="card" id="play-slime">
+                        <h3>Slime Burster 🟢</h3>
+                        <p>Relaxing pop game.</p>
+                    </div>
+                    <div class="card" id="play-racing">
+                        <h3>Neon Racer 🏎️</h3>
+                        <p>Dodge the traffic!</p>
+                    </div>
+                    <div class="card" id="play-memory">
+                        <h3>Memory Match 🧠</h3>
+                        <p>Focus your mind.</p>
+                    </div>
+                    <div class="card" id="play-bubble">
+                        <h3>Bubble Pop 🫧</h3>
+                        <p>Infinite popping!</p>
+                    </div>
+                    <div class="card" id="play-smasher">
+                        <h3>Stress Smasher 🔨</h3>
+                        <p>Smash the stress!</p>
+                    </div>
+                    <div class="card" id="play-star">
+                        <h3>Star Catcher ✨</h3>
+                        <p>Catch positive vibes!</p>
+                    </div>
+                    <div class="card" id="play-mood-match">
+                        <h3>Mood Matcher 🎨</h3>
+                        <p>Match the colors!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slime Game Container -->
+            <div id="slime-game-container" class="game-container glass-card hidden">
+                <button class="back-to-menu-btn">← Games</button>
+                <h3>Slime Burster</h3>
+                <div class="slime-types">
+                    <button class="slime-select" data-type="neon">Neon Slime</button>
+                    <button class="slime-select" data-type="fluffy">Fluffy Slime</button>
+                    <button class="slime-select" data-type="glitter">Glitter Slime</button>
+                </div>
+                <div id="game-area"></div>
+            </div>
+
+            <!-- Racing Game Container -->
+            <div id="racing-game-container" class="game-container glass-card hidden">
+                <button class="back-to-menu-btn">← Games</button>
+                <h3>Neon Racer</h3>
+                <p>Use Left/Right Arrows or Click sides to dodge!</p>
+                <div id="racing-area">
+                    <div id="player-car" class="car">🏎️</div>
+                    <div id="score-board">Score: 0</div>
+                </div>
+                <button id="start-race-btn" class="btn-primary">Start Race 🏁 🏁</button>
+            </div>
+
+            <!-- Memory Game Container -->
+            <div id="memory-game-container" class="game-container glass-card hidden">
+                <button class="back-to-menu-btn">← Games</button>
+                <h3>Memory Match 🧠</h3>
+                <div id="memory-board" class="memory-grid"></div>
+                <button id="restart-memory-btn" class="btn-primary" style="margin-top: 20px;">Restart 🔄 🔄</button>
+            </div>
+
+            <!-- Bubble Pop Container -->
+            <div id="bubble-game-container" class="game-container glass-card hidden">
+                <button class="back-to-menu-btn">← Games</button>
+                <h3>Bubble Pop 🫧</h3>
+                <p>Enjoy the silence... or the pop!</p>
+                <div id="bubble-board" class="bubble-grid"></div>
+                <button id="reset-bubble-btn" class="btn-primary" style="margin-top: 10px;">New Sheet 🔄 🔄</button>
+            </div>
+
+
+            <!-- Stress Smasher Container -->
+            <div id="smasher-game-container" class="game-container glass-card hidden">
+                <button class="back-to-menu-btn">← Games</button>
+                <h3>Stress Smasher 🔨</h3>
+                <p>Smash the negative thoughts!</p>
+                <div id="smasher-area">
+                    <div id="smasher-score">Smamshed: 0</div>
+                </div>
+                <button id="start-smasher-btn" class="btn-primary" style="margin-top: 10px;">Start Smasher! 🚀
+                    🚀</button>
+            </div>
+
+            <!-- Star Catcher Container -->
+            <div id="star-game-container" class="game-container glass-card hidden">
+                <button class="back-to-menu-btn">← Games</button>
+                <h3>Star Catcher ✨</h3>
+                <p>Move your mouse or finger to catch the falling stars!</p>
+                <div id="star-area">
+                    <div id="star-score">Stars: 0</div>
+                    <div id="star-player">🤲</div>
+                </div>
+                <button id="start-star-btn" class="btn-primary" style="margin-top: 15px;">Start Catching! 🌟 🌟</button>
+            </div>
+
+            <!-- Mood Match Container -->
+            <div id="mood-match-container" class="game-container glass-card hidden">
+                <button class="back-to-menu-btn">← Games</button>
+                <h3>Mood Matcher 🎨</h3>
+                <p>Click the color that matches the word!</p>
+                <div id="mood-match-area" style="text-align: center; padding: 20px;">
+                    <div id="target-word"
+                        style="font-size: 2.5rem; font-weight: 800; margin-bottom: 30px; letter-spacing: 2px;">READY?
+                    </div>
+                    <div id="color-options"
+                        style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 300px; margin: 0 auto;">
+                        <div class="color-btn" style="height: 80px; border-radius: 15px; cursor: pointer;"></div>
+                        <div class="color-btn" style="height: 80px; border-radius: 15px; cursor: pointer;"></div>
+                        <div class="color-btn" style="height: 80px; border-radius: 15px; cursor: pointer;"></div>
+                        <div class="color-btn" style="height: 80px; border-radius: 15px; cursor: pointer;"></div>
+                    </div>
+                    <div id="match-score" style="margin-top: 20px; font-weight: bold;">Score: 0</div>
+                </div>
+                <button id="start-match-btn" class="btn-primary" style="margin-top: 10px;">Start Matching! 🎨
+                    🎨</button>
+            </div>
+        </section>
+
+        <!-- Habit Tracker Page -->
+        <section id="habit-page" class="hidden page-section">
+            <div class="page-header glass-card">
+                <button class="back-btn">← Back</button>
+                <h2>Daily Glow Up ✨</h2>
+            </div>
+
+            <div class="page-content">
+                <div class="habit-tracker glass-card">
+                    <div class="habit-tracker-header">
+                        <div class="habit-menu">
+                            <button class="habit-tab active" data-cat="all">All</button>
+                            <button class="habit-tab" data-cat="body">Body 🧖‍♀️</button>
+                            <button class="habit-tab" data-cat="mind">Mind 🧠</button>
+                            <button class="habit-tab" data-cat="vibe">Vibe ⏰</button>
+                        </div>
+                    </div>
+
+                    <div class="habits-list">
+                        <!-- Habits are rendered dynamically via JS -->
+                    </div>
+
+                    <div class="progress-container">
+                        <div class="progress-text">Daily Progress: <span id="progress-percent">0%</span></div>
+                        <div class="progress-bar">
+                            <div id="progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="habit-tips-grid cards-grid" style="margin-top: 30px;">
+                        <div class="tip-card">
+                            <h3>Pro Tip 💡</h3>
+                            <p>Small steps lead to big changes. Don't worry if you miss a day, just get back on it!</p>
+                        </div>
+                        <div class="tip-card">
+                            <h3>Reminder ⏰</h3>
+                            <p>Consistency is key for skincare. Try to do it at the same time every day.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Crisis Resources Modal -->
+        <div id="crisis-modal" class="modal hidden">
+            <div class="modal-content glass-card">
+                <span class="close-modal" id="close-crisis">&times;</span>
+                <h2>🆘 Crisis Resources 🆘</h2>
+                <p style="margin-bottom: 20px;">You're not alone. Here are resources that can help right now:</p>
+
+                <div class="crisis-resource">
+                    <h3>🔴 Suicide & Crisis Lifeline ☎️</h3>
+                    <p><strong>Call or Text: 988</strong></p>
+                    <p>24/7 support for people in distress</p>
+                </div>
+
+                <div class="crisis-resource">
+                    <h3>💬 Crisis Text Line 📱</h3>
+                    <p><strong>Text "HELLO" to 741741</strong></p>
+                    <p>Free, 24/7 crisis counseling via text</p>
+                </div>
+
+                <div class="crisis-resource">
+                    <h3>🏳️‍🌈 Trevor Project 🏳️‍🌈 (LGBTQ+)</h3>
+                    <p><strong>Call: 1-866-488-7386</strong></p>
+                    <p><strong>Text "START" to 678-678</strong></p>
+                    <p>Support for LGBTQ+ youth</p>
+                </div>
+
+                <div class="crisis-resource">
+                    <h3>🍽️ NEDA Eating Disorders 🍎</h3>
+                    <p><strong>Call: 1-800-931-2237</strong></p>
+                    <p><strong>Text "NEDA" to 741741</strong></p>
+                    <p>Support for eating disorders</p>
+                </div>
+
+                <div class="crisis-resource">
+                    <h3>📞 Teen Line 📞 (Peer Support)</h3>
+                    <p><strong>Call: 1-800-852-8336 (6pm-10pm PST)</strong></p>
+                    <p><strong>Text "TEEN" to 839863</strong></p>
+                    <p>Talk to another teen who gets it</p>
+                </div>
+
+                <p style="margin-top: 20px; font-weight: 600;">💙 Your life matters. Please reach out.</p>
+            </div>
+        </div>
+
+        <!-- Daily Affirmation 🕯️ Modal -->
+        <div id="affirmation-modal" class="modal hidden">
+            <div class="modal-content glass-card">
+                <span class="close-modal" id="close-affirmation">&times;</span>
+                <h2>✨ Daily Affirmation 🕯️</h2>
+                <div id="affirmation-text"
+                    style="font-size: 1.3rem; margin: 30px 0; text-align: center; font-weight: 500; color: var(--accent);">
+                    Loading...
+                </div>
+                <button class="btn-primary" id="new-affirmation">Give Me Another 🎲 ✨</button>
+            </div>
+        </div>
+
+        <!-- Mood Journal Modal -->
+        <div id="mood-modal" class="modal hidden">
+            <div class="modal-content glass-card">
+                <span class="close-modal" id="close-mood">&times;</span>
+                <h2>📝 How are you feeling today? 😊</h2>
+
+                <div class="mood-selector">
+                    <button class="mood-option" data-mood="amazing">🤩 Amazing 🤩</button>
+                    <button class="mood-option" data-mood="great">😊 Great 😄</button>
+                    <button class="mood-option" data-mood="okay">😐 Okay 😐</button>
+                    <button class="mood-option" data-mood="down">😔 Down 😔</button>
+                    <button class="mood-option" data-mood="awful">😭 Awful 😫</button>
+                </div>
+
+                <div id="mood-note-section" class="hidden" style="margin-top: 20px;">
+                    <label for="mood-note">Want to add a note? (Optional)</label>
+                    <textarea id="mood-note" rows="4" placeholder="What's on your mind..."></textarea>
+                    <button class="btn-primary" id="save-mood">Save Entry ✅ 💾</button>
+                </div>
+
+                <div id="mood-history" style="margin-top: 30px;">
+                    <h3>Your Mood This Week 📊 📊</h3>
+                    <div id="mood-chart"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="floating-menu">
+            <button class="fab-main" id="fab-toggle" title="Quick Features">✨</button>
+            <div class="fab-options hidden" id="fab-options">
+                <button class="fab-option" id="open-affirmation" title="Daily Affirmation 🕯️">💪</button>
+                <button class="fab-option" id="open-mood" title="Mood Journal">📝</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="new_features.js"></script>
+</body>
+
+</html>
